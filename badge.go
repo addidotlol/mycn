@@ -2,8 +2,6 @@ package mycn
 
 import "github.com/egoist/mygo/ui"
 
-const smallTextRem = 12.0 / 14.0
-
 func Badge(c *ui.Context, label string, opts ...Option) ui.Element {
 	t, u := Active(c), c.Theme()
 	bg, fg, border := t.Primary, t.PrimaryForeground, ui.Transparent

@@ -51,3 +51,18 @@ func sizeOf(opts []Option) Size {
 	}
 	return SizeDefault
 }
+
+type disabledOption bool
+
+func (disabledOption) mycnOption() {}
+
+func Disabled(d bool) Option { return disabledOption(d) }
+
+func disabledOf(opts []Option) bool {
+	for _, o := range opts {
+		if d, ok := o.(disabledOption); ok && bool(d) {
+			return true
+		}
+	}
+	return false
+}

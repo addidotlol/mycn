@@ -4,9 +4,18 @@ shadcn/ui-style components for [MyGo](https://mygo.egoist.dev) Native UI.
 
 ## Install
 
+Like shadcn/ui, mycn copies component source into your project so you own it and can edit it. From inside your Go module:
+
 ```sh
-go get github.com/addidotlol/mycn
+go run github.com/addidotlol/mycn/cmd/mycn@latest init
+go run github.com/addidotlol/mycn/cmd/mycn@latest add button input select
 ```
+
+`init` writes `mycn.json` and the core files every component needs (`theme.go`, `presets.go`, `variant.go`, `styles.go`, `icons.go`) into `./mycn`, or wherever `-dir` points; the package is named after the directory's last element. `add` copies the named components next to them, skips files that already exist unless you pass `-overwrite`, and takes `-all` for everything. `list` prints what's available. To pin the CLI version in your go.mod, use `go get -tool github.com/addidotlol/mycn/cmd/mycn` and then `go tool mycn add ...`.
+
+Components are written against `github.com/egoist/mygo` v0.5.5, and `init` warns if your go.mod has a different version.
+
+If you'd rather not own the code, the same components are importable as a regular module with `go get github.com/addidotlol/mycn`.
 
 ## Usage
 
@@ -63,4 +72,7 @@ Presets: `Neutral`, `Zinc`, `Stone`, `Gray` and `Slate`, each with `Light` and `
 go build ./...
 go vet ./... && staticcheck ./... && gofmt -l .
 go run ./examples/gallery
+go run ./cmd/mycn list
 ```
+
+Every component file must build with only the core files beside it, since `mycn add` copies them one at a time. Shared helpers go in `styles.go` (or another core file), never in a component file.

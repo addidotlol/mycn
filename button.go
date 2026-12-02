@@ -2,29 +2,6 @@ package mycn
 
 import "github.com/egoist/mygo/ui"
 
-type disabledOption bool
-
-func (disabledOption) mycnOption() {}
-
-func Disabled(d bool) Option { return disabledOption(d) }
-
-func disabledOf(opts []Option) bool {
-	for _, o := range opts {
-		if d, ok := o.(disabledOption); ok && bool(d) {
-			return true
-		}
-	}
-	return false
-}
-
-func controlRadius(t *Theme) float32 {
-	return max(t.Radius-2, 0)
-}
-
-func shadowXS(e ui.Element) ui.Element {
-	return e.Shadow(0, 1, 2, 0, ui.RGBA(0, 0, 0, 0.05))
-}
-
 type buttonColors struct {
 	background, hover, foreground, border ui.Color
 	shadow                                bool
